@@ -2,6 +2,7 @@ from flask import Flask, request
 import requests
 from requests.auth import HTTPBasicAuth
 import json
+import os
 
 app = Flask(__name__)
 
@@ -16,9 +17,9 @@ def create_jira():
     
     url = "https://rakeshaedurkala.atlassian.net/rest/api/3/issue"
 
-    API_TOKEN = "ATATT3xFfGF0qLu2Dwdf__O4H8HEaogPM0NT60sm6HVZxUeUHXajHjPC0l_sq9NlOn0aVyXVpDimR2oc-a1_tzrvyKKk04yBCbD973Cetfa2MtOVAgroax_5qH2pW1f0sADu7VExNPpmVOwMYcJC-YC1l00ezHpZ9JZCqrDTPSjX7ywy0XJmcbk=F837F616"
+    JIRA_TOKEN = os.getenv("JIRA_API_TOKEN")
 
-    auth = HTTPBasicAuth("rakeshaedurkala@gmail.com", API_TOKEN)
+    auth = HTTPBasicAuth("rakeshaedurkala@gmail.com", JIRA_TOKEN)
 
     headers = {
         "Accept": "application/json",
